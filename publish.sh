@@ -15,11 +15,23 @@ git config user.name >/dev/null || git config user.name "$ME"
 git config user.email >/dev/null || git config user.email "$ME@users.noreply.github.com"
 git add -A
 
+URL="https://github.com/$ME/$REPO.git"
 if ! git remote get-url origin >/dev/null 2>&1; then
-  echo "Setting up github.com/$ME/$REPO"
-  git diff --cached --quiet || git commit -qm "First version [skip ci]"
-  gh repo view "$ME/$REPO" >/dev/null 2>&1 || gh repo create "$REPO" --public
-  git remote add origin "https://github.com/$ME/$REPO.git"
+  git remote add origin "$URL"
+  if gh repo view "$ME/$REPO" >/dev/null 2>&1; then
+    # a fresh copy of the folder, but the site is already on GitHub: carry on from there
+    echo "Updating github.com/$ME/$REPO"
+    git fetch -q origin main && git reset -q --soft origin/main
+    git ls-tree -r --name-only -z origin/main -- paintings | while IFS= read -r -d '' f; do
+      [ -e "$f" ] || { mkdir -p "$(dirname "$f")"; git show "origin/main:$f" > "$f"; }      # keep paintings added on github.com
+    done
+    git add -A
+    git diff --cached --quiet || git commit -qm "Update site"
+  else
+    echo "Setting up github.com/$ME/$REPO"
+    git diff --cached --quiet || git commit -qm "First version [skip ci]"
+    gh repo create "$REPO" --public
+  fi
 else
   git diff --cached --quiet || git commit -qm "Update site"
   # bring in anything added on github.com
