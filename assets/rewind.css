@@ -1,0 +1,105 @@
+/* Private 2026 Rewind styles — loaded only on /appr/priyanka/2026-rewind/ */
+.rw-page .top nav{display:flex;align-items:center;gap:18px}
+.rw-badge-top{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:6px 12px;border:1px solid rgb(246 241 233/.22);background:rgb(21 23 27/.45);backdrop-filter:blur(8px)}
+
+.rw-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(112px,16svh,180px) var(--pad) clamp(36px,6svh,64px);background:linear-gradient(rgb(12 9 16/.15) 0%,rgb(12 9 16/.45) 65%,rgb(12 9 16/.75) 100%)}
+.rw-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.rw-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold)}
+.rw-hero h1{font-size:clamp(3.6rem,11vw,11rem);line-height:.88;letter-spacing:-.035em;max-width:9.5em;text-shadow:0 4px 44px rgb(8 10 38/.55)}
+.rw-hero h1 i,.rw-hero h1 b{display:inline}
+.rw-hero-foot{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;margin-top:clamp(32px,6svh,72px)}
+.rw-hero-foot p{margin:0;max-width:29em;font-size:clamp(1.08rem,1.45vw,1.35rem);line-height:1.5;color:rgb(246 241 233/.92);text-shadow:0 1px 14px rgb(0 0 0/.55)}
+.rw-hero-actions{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+
+.rw-wrap{padding:clamp(80px,11vw,150px) var(--pad)}
+.rw-inner{max-width:1180px;margin:0 auto}
+.rw-section-head{margin-bottom:clamp(40px,6vw,76px);max-width:44em}
+.rw-section-head h2{font-size:clamp(2.8rem,7vw,6.8rem);letter-spacing:-.03em;line-height:.92;margin-bottom:18px;text-shadow:0 2px 28px rgb(0 0 0/.35)}
+.rw-section-head p{font-size:clamp(1.08rem,1.35vw,1.26rem);color:rgb(246 241 233/.88);line-height:1.6}
+
+/* Chapters */
+.rw-chapters{background:linear-gradient(rgb(14 15 20/.55),rgb(14 15 20/.78))}
+.rw-chapter-list{display:grid;gap:0}
+.rw-chapter{display:grid;grid-template-columns:minmax(72px,110px) minmax(0,1fr) minmax(0,1.25fr);gap:14px clamp(20px,4vw,64px);align-items:start;padding:clamp(28px,4vw,52px) 0;border-top:1px solid rgb(246 241 233/.24)}
+.rw-chapter:last-child{border-bottom:1px solid rgb(246 241 233/.24)}
+.rw-num{font:400 clamp(2.1rem,3.6vw,3.4rem)/1 Cormorant,Georgia,serif;color:var(--gold);opacity:.9}
+.rw-chapter h3{font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.02;letter-spacing:-.02em}
+.rw-chapter .rw-when{display:block;margin-top:8px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.rw-chapter p{margin:0 0 .9em;font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.65;color:rgb(246 241 233/.88);max-width:38em}
+.rw-chapter p:last-child{margin-bottom:0}
+
+/* Unapproved Archive (4 goofy exhibits) */
+.rw-archive{background:linear-gradient(rgb(20 10 14/.52),rgb(16 14 18/.78))}
+.rw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.6vw,48px);align-items:start}
+.rw-card{background:rgb(21 23 27/.84);border:1px solid rgb(246 241 233/.16);padding:clamp(14px,1.8vw,22px);box-shadow:0 30px 70px -28px rgb(0 0 0/.78);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.rw-card:nth-child(even){margin-top:clamp(0px,3vw,42px)}
+.rw-card:hover{transform:translateY(-5px);border-color:rgb(226 176 78/.48)}
+.rw-media-frame{position:relative;overflow:hidden;background:#0c0d10;aspect-ratio:3/4}
+.rw-media-frame img,.rw-media-frame video{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.rw-media-frame.rw-photo-btn{padding:0;border:0;width:100%;cursor:zoom-in;display:block;text-align:left}
+.rw-media-frame.rw-photo-btn img{transition:transform .45s ease}
+.rw-media-frame.rw-photo-btn:hover img{transform:scale(1.03)}
+.rw-stamp{position:absolute;top:12px;left:12px;z-index:2;padding:5px 10px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;background:rgb(21 23 27/.82);color:var(--gold);border:1px solid rgb(226 176 78/.45);backdrop-filter:blur(6px)}
+.rw-card-meta{padding:18px 4px 6px}
+.rw-card-tag{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.rw-card-meta h3{font-size:clamp(1.65rem,2.4vw,2.2rem);line-height:1.05;margin-bottom:10px}
+.rw-card-meta p{margin:0;font-size:.98rem;line-height:1.55;color:rgb(246 241 233/.82);max-width:none}
+.rw-video-note{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid rgb(246 241 233/.12);font-size:.82rem;color:var(--soft)}
+.rw-mini-btn{background:none;border:1px solid rgb(246 241 233/.3);color:var(--chalk);padding:5px 12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.rw-mini-btn:hover{background:var(--chalk);color:var(--ink);border-color:var(--chalk)}
+
+/* Exhibit 05 — The One Photo She Approves Of */
+.rw-approved{background:linear-gradient(rgb(10 12 24/.62),rgb(14 15 20/.85))}
+.rw-stage{max-width:860px;margin:0 auto;text-align:center}
+.rw-stage .rw-eyebrow{justify-content:center}
+.rw-stage .rw-eyebrow::after{content:'';width:28px;height:1px;background:var(--gold)}
+.rw-stage h2{font-size:clamp(2.8rem,7vw,6.4rem);line-height:.92;letter-spacing:-.03em;margin-bottom:18px}
+.rw-stage>.rw-lead{margin:0 auto 34px;max-width:34em;font-size:clamp(1.06rem,1.35vw,1.24rem);color:rgb(246 241 233/.86);line-height:1.6}
+
+.rw-reveal-box{position:relative;margin:0 auto;max-width:560px;background:rgb(21 23 27/.88);border:1px solid rgb(226 176 78/.38);padding:clamp(14px,2vw,24px);box-shadow:0 40px 90px -24px rgb(0 0 0/.85)}
+.rw-reveal-media{position:relative;overflow:hidden;aspect-ratio:3/4;background:#090b12}
+.rw-reveal-media img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:filter .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+.js .rw-reveal-box:not(.open) .rw-reveal-media img{filter:blur(28px) brightness(.32) saturate(.6);transform:scale(1.08)}
+.rw-curtain{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;background:radial-gradient(circle at center,rgb(14 16 28/.35),rgb(10 12 20/.82));transition:opacity .55s ease,visibility .55s ease}
+.rw-reveal-box.open .rw-curtain{opacity:0;visibility:hidden;pointer-events:none}
+.rw-curtain p{margin:0;max-width:22em;font-family:Cormorant,Georgia,serif;font-style:italic;font-size:clamp(1.45rem,2.4vw,1.95rem);line-height:1.25;color:var(--chalk)}
+.rw-seal{position:absolute;top:16px;right:16px;z-index:3;padding:7px 14px;background:var(--gold);color:var(--ink);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 24px rgb(0 0 0/.45);opacity:0;transform:translateY(-8px) rotate(2deg);transition:opacity .5s .25s ease,transform .5s .25s cubic-bezier(.2,1.2,.4,1)}
+.rw-reveal-box.open .rw-seal{opacity:1;transform:translateY(0) rotate(2deg)}
+.rw-approved-caption{padding:22px 8px 6px;text-align:left;opacity:1;transition:opacity .5s .2s ease}
+.js .rw-reveal-box:not(.open) .rw-approved-caption{display:none}
+.rw-approved-caption p{max-width:none;margin:0 0 12px;font-size:1.04rem;line-height:1.6;color:rgb(246 241 233/.9)}
+.rw-approved-caption .rw-punchline{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:1.42rem;line-height:1.35;color:var(--gold);margin-top:14px}
+.rw-approved-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid rgb(246 241 233/.14)}
+
+/* 2027 Looking Ahead & Letter */
+.rw-next{background:linear-gradient(rgb(18 19 23/.68),rgb(21 23 27/.94))}
+.rw-wishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.8vw,32px);margin-bottom:clamp(56px,8vw,96px)}
+.rw-wish{padding:clamp(22px,2.8vw,34px);background:rgb(21 23 27/.72);border:1px solid rgb(246 241 233/.16);border-top:2px solid var(--gold)}
+.rw-wish h3{font-size:clamp(1.6rem,2.4vw,2.2rem);margin-bottom:10px;line-height:1.08}
+.rw-wish p{margin:0;font-size:1rem;line-height:1.6;color:rgb(246 241 233/.84);max-width:none}
+
+.rw-letter{max-width:44em;margin:0 auto;padding:clamp(32px,5vw,60px);background:rgb(21 23 27/.86);border:1px solid rgb(246 241 233/.2);box-shadow:0 30px 80px -30px rgb(0 0 0/.8)}
+.rw-letter p{max-width:none;font-size:clamp(1.08rem,1.3vw,1.22rem);line-height:1.72;color:rgb(246 241 233/.9);margin-bottom:1.15em}
+.rw-sign{margin-top:28px;padding-top:22px;border-top:1px solid rgb(246 241 233/.2)}
+.rw-sign strong{display:block;font:italic 400 clamp(1.8rem,3vw,2.6rem)/1.15 Cormorant,Georgia,serif;color:var(--gold);margin-bottom:6px}
+.rw-sign span{font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+
+/* Lightbox */
+.rw-lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:rgb(10 11 15/.92);backdrop-filter:blur(10px)}
+.rw-lightbox.open{display:flex}
+.rw-lightbox figure{margin:0;max-width:min(92vw,900px);max-height:90svh;display:flex;flex-direction:column;align-items:center;gap:14px}
+.rw-lightbox img{max-height:78svh;width:auto;max-width:100%;object-fit:contain;box-shadow:0 24px 70px rgb(0 0 0/.85);border:1px solid rgb(246 241 233/.18)}
+.rw-lightbox figcaption{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:1.35rem;text-align:center;color:var(--chalk)}
+.rw-lb-close{position:fixed;top:20px;right:24px;background:rgb(21 23 27/.85);border:1px solid rgb(246 241 233/.32);color:var(--chalk);padding:8px 16px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.rw-lb-close:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+
+@media(max-width:860px){
+  .rw-badge-top{display:none}
+  .rw-chapter{grid-template-columns:minmax(0,1fr);gap:10px}
+  .rw-grid,.rw-wishes{grid-template-columns:minmax(0,1fr)}
+  .rw-card:nth-child(even){margin-top:0}
+  .rw-letter{padding:26px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rw-card,.rw-reveal-media img,.rw-curtain,.rw-seal{transition:none}
+}

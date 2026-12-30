@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 REPO=husharts
 DOMAIN=$(sed -n 's/.*"domain": *"\([^"]*\)".*/\1/p' site.json)
+REWIND_PATH="appr/priyanka/2026-rewind"
 
 command -v gh >/dev/null || { echo "GitHub's command line tool is missing. Run: brew install gh"; exit 1; }
 gh auth status >/dev/null 2>&1 || gh auth login --hostname github.com --git-protocol https --web --scopes workflow
@@ -22,8 +23,12 @@ if ! git remote get-url origin >/dev/null 2>&1; then
     # a fresh copy of the folder, but the site is already on GitHub: carry on from there
     echo "Updating github.com/$ME/$REPO"
     git fetch -q origin main && git reset -q --soft origin/main
-    git ls-tree -r --name-only -z origin/main -- paintings | while IFS= read -r -d '' f; do
-      [ -e "$f" ] || { mkdir -p "$(dirname "$f")"; git show "origin/main:$f" > "$f"; }      # keep paintings added on github.com
+    for dir in paintings rewind; do
+      if git ls-tree -r --name-only origin/main -- "$dir" | grep -q .; then
+        git ls-tree -r --name-only -z origin/main -- "$dir" | while IFS= read -r -d '' f; do
+          [ -e "$f" ] || { mkdir -p "$(dirname "$f")"; git show "origin/main:$f" > "$f"; }    # keep paintings & rewind media added on github.com
+        done
+      fi
     done
     git add -A
     git diff --cached --quiet || git commit -qm "Update site"
@@ -57,6 +62,7 @@ gh run watch "$RUN" --repo "$ME/$REPO" --exit-status >/dev/null || { echo "The b
 
 if dig +short "$DOMAIN" A 2>/dev/null | grep -q '^185\.199\.1'; then
   echo "Live at https://$DOMAIN"
+  [ -d rewind ] && echo "Rewind page: https://$DOMAIN/$REWIND_PATH/"
 else
   cat <<EOF
 
@@ -71,6 +77,7 @@ Delete the parking records that are there, then add:
   CNAME Record  www   $ME.github.io
 
 It usually works within the hour. Then run ./publish.sh again to switch on https.
+Once live, the rewind page will be at: https://$DOMAIN/$REWIND_PATH/
 EOF
 fi
 if grep -q '"impressum_address": *""' site.json; then
